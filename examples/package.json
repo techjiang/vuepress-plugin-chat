@@ -1,0 +1,16 @@
+{
+  "name": "plugin-chat-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vuepress dev docs",
+    "docs:build": "vuepress build docs"
+  },
+  "devDependencies": {
+    "@vuepress/bundler-webpack": "^2.0.0-rc.33",
+    "@vuepress/theme-default": "^2.0.0-rc.0",
+    "plugin-chat": "file:..",
+    "vue": "^3.5.0",
+    "vuepress": "^2.0.0-rc.0"
+  }
+}

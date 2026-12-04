@@ -1,0 +1,65 @@
+{
+  "name": "plugin-chat",
+  "version": "0.1.0",
+  "description": "Vue-Chat：面向 VuePress / Vue 生态网站的高级人工智能聊天插件，支持上下文理解、站内知识检索、多模态输入与主题无缝集成。",
+  "keywords": [
+    "vuepress",
+    "vuepress-plugin",
+    "vue",
+    "chat",
+    "chatbot",
+    "ai",
+    "llm",
+    "rag",
+    "docs-assistant"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "科技酱",
+    "email": "official@tech.asoe.cn",
+    "url": "http://docs.asoe.cn"
+  },
+  "homepage": "http://github.com/techjiang/vuepress-plugin-chat",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/techjiang/vuepress-plugin-chat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/techjiang/vuepress-plugin-chat/issues"
+  },
+  "main": "lib/index.js",
+  "types": "lib/node/types.d.ts",
+  "type": "module",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client/index.js",
+    "./server": "./lib/server/proxy.js",
+    "./styles.css": "./lib/client/styles/chat.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint": "node --check lib/index.js && node --check lib/node/resolveOptions.js && node --check lib/node/knowledgeBase.js",
+    "docs:install": "npm --prefix examples install --install-links --no-audit --no-fund",
+    "docs:dev": "npm --prefix examples run docs:dev",
+    "docs:build": "npm --prefix examples run docs:build"
+  },
+  "peerDependencies": {
+    "@vuepress/client": "^2.0.0-rc.0",
+    "vue": "^3.3.0",
+    "vuepress": "^2.0.0-rc.0"
+  },
+  "peerDependenciesMeta": {
+    "@vuepress/client": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
