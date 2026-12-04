@@ -92,6 +92,11 @@ const themeStyle = computed(() => {
   for (const [key, cssVar] of Object.entries(THEME_VAR_MAP)) {
     if (theme[key]) style[cssVar] = theme[key]
   }
+  if (fab.value.margin) style['--chat-pos-margin'] = fab.value.margin
+  // 拖拽偏移作用在整个组件容器上，保证面板跟随按钮移动后的位置。
+  if (offset.value.x || offset.value.y) {
+    style.translate = `${offset.value.x}px ${offset.value.y}px`
+  }
   return style
 })
 
@@ -127,9 +132,6 @@ const fabStyle = computed(() => {
     if (fab.value[key]) style[cssVar] = fab.value[key]
   }
   style['--fab-hover-scale'] = String(fab.value.hoverScale ?? 1)
-  if (offset.value.x || offset.value.y) {
-    style.translate = `${offset.value.x}px ${offset.value.y}px`
-  }
   return style
 })
 

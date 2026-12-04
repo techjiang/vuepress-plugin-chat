@@ -17,7 +17,7 @@ export interface ChatPluginOptions {
   model?: string
   temperature?: number
   autoOpen?: boolean
-  position?: 'bottom-right' | 'bottom-left'
+  position?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
   timeout?: number
 
   persona?: {
@@ -58,7 +58,9 @@ export interface ChatPluginOptions {
     fab?: {
       label?: string
       ariaLabel?: string
-      position?: 'bottom-right' | 'bottom-left'
+      position?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
+      /** 距视口边缘的距离，如 '24px' / '1.5rem'；默认 20px */
+      margin?: string | 'top-right' | 'top-left'
       showIcon?: boolean
       iconUrl?: string
       iconPath?: string

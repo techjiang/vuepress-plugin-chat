@@ -207,7 +207,7 @@ export default {
       model: 'gpt-4o-mini',
       temperature: 0.4,              // 0 ~ 2
       autoOpen: false,
-      position: 'bottom-right',      // 'bottom-right' | 'bottom-left'
+      position: 'bottom-right',      // 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'（未知值回落右下角）
       timeout: 30000,                // 1000 ~ 300000 ms
 
       persona: {
@@ -325,13 +325,20 @@ chatSuggestions:          # 该页专属建议问题
 
 ### 6.5 悬浮按钮（FAB）配置
 
-`ui.fab` 控制右下角的小按钮。**不配置时与旧版完全一致**：胶囊形、实心品牌色、内置气泡图标 +「智能问答」文字。
+`ui.fab` 控制悬浮小按钮。**不配置时与旧版完全一致**：默认锁定**右下角**（距边缘 20px），胶囊形、实心品牌色、内置气泡图标 +「智能问答」文字。
+
+方位说明：
+
+- 顶层 `position` 与 `ui.fab.position` 均支持四角：`bottom-right`（默认）/ `bottom-left` / `top-right` / `top-left`，未知值自动回落右下角，绝不允许出现无锚点的悬空状态。
+- `ui.fab.margin` 统一控制距视口四边的距离。
+- `ui.allowDrag: true`（默认）时按钮可拖拽移动，拖拽作用于整个组件容器，**打开后的聊天面板会跟随按钮的当前位置**；窄屏（≤640px）面板固定全屏、忽略拖拽偏移。
 
 | 字段 | 默认值 | 说明 |
 | --- | --- | --- |
 | `label` | 跟随 `ui.buttonLabel`（默认「智能问答」） | 按钮文字，支持任意字符 |
 | `ariaLabel` | 同 `label` | 读屏标签 |
-| `position` | 跟随顶层 `position` | `bottom-right` / `bottom-left` |
+| `position` | 跟随顶层 `position` | `bottom-right` / `bottom-left` / `top-right` / `top-left` |
+| `margin` | `''`（20px） | 距视口边缘的距离，如 `'24px'` / `'1.5rem'`，四角通用 |
 | `showIcon` | `true` | 是否显示图标 |
 | `iconUrl` | `''` | 自定义图片图标 URL |
 | `iconPath` | `''` | 自定义 SVG  `<path d="...">` |
@@ -521,10 +528,11 @@ Content-Type: application/json
 - 客户端完整交互链路（流式、FAQ、检索、上下文、多模态、语音）
 - 6 个 Vue 组件 + 主题化/无障碍样式
 - 同源代理参考实现、示例站点、类型声明
-- **33 项测试全部通过**（含 4 项代理端到端：mock OpenAI SSE 上游 + 真 HTTP 请求，验证多段流、鉴权头、模型强制、上游错误透传、历史截断、Origin 拦截）
+- **35 项测试全部通过**（含 4 项代理端到端：mock OpenAI SSE 上游 + 真 HTTP 请求，验证多段流、鉴权头、模型强制、上游错误透传、历史截断、Origin 拦截）
 - **示例站点完整构建通过**（VuePress `success VuePress build completed`，3 个页面全部渲染）
 - **浏览器实测通过**：FAQ 命中流式作答、mock provider 流式作答并带本地检索引用、深浅色、480px 全屏、`Ctrl/⌘+K` 开关；无图标/配置图标两种标题状态、悬浮按钮默认态与自定义态（圆形/描边/字符图标/角标）、底部署名均已截图确认
 - **键盘与多模态巡检**：`Esc` 关闭、`Tab` 焦点陷阱首尾双向回绕（面板内 9 个可聚焦元素）、`role="dialog"` 与自动聚焦均正常；800×600 PNG 经 Canvas 压缩为 JPEG 后随消息发送并渲染；语音识别启动/停止与 aria 标签切换正常
+- **定位实测**：默认右下角 20px/20px 精确锁定；`top-left` 与 `margin: 40px` 配置生效；拖拽后按钮与面板整体同步移动；窄屏（480px）按钮右下 16px、面板全屏
 
 说明：VuePress `2.0.0-rc.33` 的 Vite bundler 在本机 SSR 阶段会报 `Cannot find package '@internal/routes'`；已用**不含本插件的最小站点**复现同一错误，确认是上游 Vite SSR 外部化问题，与插件无关。示例站已改用 `@vuepress/bundler-webpack`，构建全绿。生产站若坚持用 Vite bundler，请先在目标环境验证该上游问题是否已修复。
 
@@ -588,7 +596,7 @@ npm test
 
 | 命令 | 作用 |
 | --- | --- |
-| `npm test` | 运行 33 项测试（含代理端到端） |
+| `npm test` | 运行 35 项测试（含代理端到端） |
 | `npm run lint` | Node 入口语法检查 |
 | `npm run docs:install` | 把本地插件装入示例站（首次或修改 `lib/` 后执行） |
 | `npm run docs:dev` | 启动示例站（根目录即可，等价于 `cd examples && npm run docs:dev`） |

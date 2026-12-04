@@ -124,6 +124,31 @@ test('包元数据使用 Apache-2.0 与科技酱署名', () => {
   assert.match(pkg.homepage, /vuepress-plugin-chat/)
 })
 
+test('悬浮按钮默认锁定右下角，四角方位与边距可配置', () => {
+  const defaults = resolveOptions({})
+  assert.equal(defaults.position, 'bottom-right')
+  assert.equal(defaults.ui.fab.position, 'bottom-right')
+  assert.equal(defaults.ui.fab.margin, '')
+
+  const custom = resolveOptions({
+    position: 'top-left',
+    ui: { fab: { position: 'top-right', margin: '24px' } }
+  })
+  assert.equal(custom.position, 'top-left')
+  assert.equal(custom.ui.fab.position, 'top-right')
+  assert.equal(custom.ui.fab.margin, '24px')
+})
+
+test('未知方位回落到右下角，避免 fixed 容器失去锚点', () => {
+  const bad = resolveOptions({ position: 'center' })
+  assert.equal(bad.position, 'bottom-right')
+  const badFab = resolveOptions({
+    position: 'bottom-left',
+    ui: { fab: { position: 'middle' } }
+  })
+  assert.equal(badFab.ui.fab.position, 'bottom-left')
+})
+
 test('glob 支持 ** 与单星号', () => {
   assert.equal(matchGlob('/guide/a/b.md', ['/guide/**']), true)
   assert.equal(matchGlob('/guide/a.md', ['/guide/*.md']), true)

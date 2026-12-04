@@ -14,7 +14,8 @@ export default defineUserConfig({
       // 演示站使用 mock provider，零密钥即可体验流式交互。
       // 接入真实模型时改为 'openai' 并部署 lib/server/proxy.js。
       provider: 'mock',
-      persona: {
+      // 悬浮按钮默认锁定右下角（20px 边距）；支持四角方位与边距覆盖：
+            persona: {
         name: '演示站助手',
         greeting: '你好！试着问我「如何快速开始」或「支持哪些配置」。'
       },
