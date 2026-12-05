@@ -4,8 +4,8 @@
 
 它不是一个「把聊天框浮在页面上」的玩具：插件把站点内容在**构建期**编译成可检索知识，运行时自动注入当前页面上下文，以 FAQ 优先、模型兜底的响应策略工作，并且把模型密钥严格留在服务端。开箱即用的 `mock` provider 让站点无需任何密钥就能预览完整交互。
 
-- 包名：`plugin-chat`（展示名 Vue-Chat）
-- 版本：`0.1.0`
+- 包名：`plugin-chat`（展示名 Vue-Chat），npm：https://www.npmjs.com/package/plugin-chat
+- 版本：`1.0.0`（变更记录见 [CHANGELOG.md](CHANGELOG.md)）
 - 适配：VuePress 2（Node ≥ 18，npm 11；当前验证环境 Node 24 / VuePress 2.0.0-rc.33）
 - 许可：Apache-2.0 · 科技酱
 - 仓库：https://github.com/techjiang/vuepress-plugin-chat
@@ -520,7 +520,7 @@ Content-Type: application/json
 
 ## 10. 开发落地与路线图
 
-### 10.1 当前状态（v0.1.0）
+### 10.1 当前状态（v1.0.0，已发布 npm）
 
 已交付：
 
@@ -551,7 +551,7 @@ Content-Type: application/json
 | P1 集成 | 接入真实代理与模型，验证流式、停止、超时、错误文案 | 部分完成：mock 上游全链路 E2E 已通过，真实 OpenAI 密钥未接入 |
 | P2 质量 | 桌面/480px/深色截图自证；键盘与读屏巡检 | 截图、`Esc`/`Tab`、图片/语音已实测；读屏待专项巡检 |
 | P3 增强 | 增量索引缓存、检索结果重排、会话持久化（可选） | 大型文档站构建时间可接受 |
-| P4 发布 | 语义化版本、CHANGELOG、npm 发布、示例站上线 | 安装包体积与依赖满足预期 |
+| P4 发布 | 语义化版本、CHANGELOG、npm 发布、示例站上线 | ✅ v1.0.0 已发布 npm，CI 全绿 |
 
 ### 10.3 验收清单
 

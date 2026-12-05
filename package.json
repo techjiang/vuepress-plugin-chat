@@ -1,6 +1,6 @@
 {
   "name": "plugin-chat",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Vue-Chat：面向 VuePress / Vue 生态网站的高级人工智能聊天插件，支持上下文理解、站内知识检索、多模态输入与主题无缝集成。",
   "keywords": [
     "vuepress",
